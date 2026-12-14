@@ -1,6 +1,7 @@
+conda activate folp_dock || source ~/Miniforge3/bin/activate folp_dock
 cd ~/Doutorado/folp_dapsona
 for VAR in folP1_Glu198Asp folP1_Lys265Gln folP1_Val267Asp folP1_Ala269Ser folP1_Trp270Arg folP1_Trp270Leu folP1_Trp270stop folP1_Leu271Gln folP1_Cys282Gly folP1_Asp283Ala; do
-  echo "Protonando e Meeko: $VAR"
+  echo "Processando: $VAR"
   pdb2pqr --ff=AMBER --with-ph=7.0 --titration-state-method=propka \
     --pdb-output="03_docking/receptores_protonados/finais/${VAR}_pH7.pdb" \
     "02_preparo_receptores/pdb_sem_cryst1/${VAR}_clean_noCRYST1.pdb" \
