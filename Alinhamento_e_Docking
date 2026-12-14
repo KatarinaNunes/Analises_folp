@@ -1,0 +1,8 @@
+for VAR in folP1_Glu198Asp folP1_Lys265Gln folP1_Val267Asp folP1_Ala269Ser folP1_Trp270Arg folP1_Trp270Leu folP1_Trp270stop folP1_Leu271Gln folP1_Cys282Gly folP1_Asp283Ala; do
+  printf "load 03_docking/referencia_estrutural/1EYE.pdb, ref\nload 03_docking/receptores_pdbqt/${VAR}_receptor.pdbqt, mob\nalign mob and name CA, ref and name CA\nsave 03_docking/receptores_alinhados/${VAR}_receptor_tmp.pdb, mob\nquit\n" > align_tmp.pml
+  pymol -cq align_tmp.pml >/dev/null 2>&1
+  obabel "03_docking/receptores_alinhados/${VAR}_receptor_tmp.pdb" -xr -O "03_docking/receptores_alinhados/${VAR}_receptor.pdbqt" >/dev/null 2>&1
+  vina --receptor "03_docking/receptores_alinhados/${VAR}_receptor.pdbqt" --ligand "03_docking/ligante_pdbqt/DDS_dapsona.pdbqt" --config "03_docking/config/gridbox_1EYE_aligned.conf" --out "03_docking/resultados/${VAR}_receptor__DDS_dapsona_out.pdbqt" > "03_docking/resultados/${VAR}_receptor__DDS_dapsona_vina.log" 2>&1
+  awk -v v="$VAR" '/^   1 /{printf "%-25s | %s kcal/mol\n", v, $2}' "03_docking/resultados/${VAR}_receptor__DDS_dapsona_vina.log"
+done
+rm -f align_tmp.pml
